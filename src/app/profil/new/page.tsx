@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
@@ -68,7 +68,7 @@ function OptionCard({ option, selected, onSelect }: {
   );
 }
 
-export default function NewProfilPage() {
+function NewProfilForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const clientId = Number(searchParams.get("clientId"));
@@ -318,5 +318,13 @@ export default function NewProfilPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function NewProfilPage() {
+  return (
+    <Suspense>
+      <NewProfilForm />
+    </Suspense>
   );
 }
