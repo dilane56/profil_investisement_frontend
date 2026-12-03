@@ -55,22 +55,22 @@ export default function NewClientPage() {
           <div className="form-grid">
             <div className="form-group">
               <label>Nom *</label>
-              <input {...register("nom", { required: "Requis" })} placeholder="Dupont" />
+              <input {...register("nom", { required: "Requis" })} placeholder="MBARGA" />
               {errors.nom && <span className="form-error">{errors.nom.message}</span>}
             </div>
             <div className="form-group">
               <label>Prénom *</label>
-              <input {...register("prenom", { required: "Requis" })} placeholder="Jean" />
+              <input {...register("prenom", { required: "Requis" })} placeholder="Paul" />
               {errors.prenom && <span className="form-error">{errors.prenom.message}</span>}
             </div>
             <div className="form-group">
               <label>Email *</label>
-              <input type="email" {...register("email", { required: "Requis" })} placeholder="jean.dupont@email.com" />
+              <input type="email" {...register("email", { required: "Requis" })} placeholder="exemple.nom@email.com" />
               {errors.email && <span className="form-error">{errors.email.message}</span>}
             </div>
             <div className="form-group">
               <label>Téléphone</label>
-              <input {...register("telephone")} placeholder="+41 79 000 00 00" />
+              <input {...register("telephone")} placeholder="+237 600 00 00 00" />
             </div>
             <div className="form-group">
               <label>Date de naissance *</label>
@@ -79,11 +79,11 @@ export default function NewClientPage() {
             </div>
             <div className="form-group">
               <label>Nationalité</label>
-              <input {...register("nationalite")} placeholder="Suisse" />
+              <input {...register("nationalite")} placeholder="Cameroun" />
             </div>
             <div className="form-group full">
               <label>Adresse</label>
-              <input {...register("adresse")} placeholder="Rue de la Paix 1, 1000 Lausanne" />
+              <input {...register("adresse")} placeholder="Avenue du général de Gaulle, BONANJO,Douala " />
             </div>
           </div>
         </div>
