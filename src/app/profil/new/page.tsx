@@ -160,28 +160,54 @@ function NewProfilForm() {
               Ces informations nous permettent d'évaluer votre capacité d'investissement. Tous les champs sont optionnels.
             </p>
             <div className="form-grid">
-              {[
-                { key: "revenuMensuelNet",  label: "Revenu mensuel net (CHF)" },
-                { key: "patrimoineTotal",   label: "Patrimoine total (CHF)" },
-                { key: "chargesMensuelles", label: "Charges mensuelles (CHF)" },
-                { key: "capaciteEpargne",   label: "Capacité d'épargne mensuelle (CHF)" },
-                { key: "montantAInvestir",  label: "Montant à investir (CHF)" },
-              ].map(({ key, label }) => (
-                <div key={key} className="form-group">
-                  <label>{label}</label>
-                  <input
-                    type="number"
-                    placeholder="0"
-                    value={(fin as Record<string, unknown>)[key] as string || ""}
-                    onChange={(e) => setFin((prev) => ({ ...prev, [key]: e.target.value ? Number(e.target.value) : undefined }))}
-                  />
-                </div>
-              ))}
+              <div className="form-group">
+                <label>Revenu mensuel</label>
+                <select value={fin.trancheRevenuMensuel || ""} onChange={(e) => setFin((p) => ({ ...p, trancheRevenuMensuel: e.target.value as SituationFinanciereDto["trancheRevenuMensuel"] || undefined }))}>
+                  <option value="">— Non précisé —</option>
+                  <option value="MOINS_DE_150000">Moins de 150 000 FCFA</option>
+                  <option value="ENTRE_150000_ET_500000">150 000 – 500 000 FCFA</option>
+                  <option value="ENTRE_500000_ET_1000000">500 000 – 1 000 000 FCFA</option>
+                  <option value="ENTRE_1000000_ET_1500000">1 000 000 – 1 500 000 FCFA</option>
+                  <option value="PLUS_DE_1500000">Plus de 1 500 000 FCFA</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Patrimoine total</label>
+                <select value={fin.tranchePatrimoine || ""} onChange={(e) => setFin((p) => ({ ...p, tranchePatrimoine: e.target.value as SituationFinanciereDto["tranchePatrimoine"] || undefined }))}>
+                  <option value="">— Non précisé —</option>
+                  <option value="MOINS_DE_1000000">Moins de 1 000 000 FCFA</option>
+                  <option value="ENTRE_1000000_ET_5000000">1 000 000 – 5 000 000 FCFA</option>
+                  <option value="ENTRE_5000000_ET_20000000">5 000 000 – 20 000 000 FCFA</option>
+                  <option value="ENTRE_20000000_ET_50000000">20 000 000 – 50 000 000 FCFA</option>
+                  <option value="PLUS_DE_50000000">Plus de 50 000 000 FCFA</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Part du revenu investissable</label>
+                <select value={fin.partRevenuInvestissable || ""} onChange={(e) => setFin((p) => ({ ...p, partRevenuInvestissable: e.target.value as SituationFinanciereDto["partRevenuInvestissable"] || undefined }))}>
+                  <option value="">— Non précisé —</option>
+                  <option value="MOINS_DE_10_POURCENT">Moins de 10%</option>
+                  <option value="ENTRE_10_ET_25_POURCENT">10% – 25%</option>
+                  <option value="ENTRE_25_ET_50_POURCENT">25% – 50%</option>
+                  <option value="PLUS_DE_50_POURCENT">Plus de 50%</option>
+                </select>
+              </div>
               <div className="form-group">
                 <label>Endettement significatif</label>
                 <select
                   value={fin.endettementSignificatif === undefined ? "" : String(fin.endettementSignificatif)}
                   onChange={(e) => setFin((prev) => ({ ...prev, endettementSignificatif: e.target.value === "" ? undefined : e.target.value === "true" }))}
+                >
+                  <option value="">— Non précisé —</option>
+                  <option value="false">Non</option>
+                  <option value="true">Oui</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Investissement part importante du patrimoine</label>
+                <select
+                  value={fin.investissementPartImportante === undefined ? "" : String(fin.investissementPartImportante)}
+                  onChange={(e) => setFin((prev) => ({ ...prev, investissementPartImportante: e.target.value === "" ? undefined : e.target.value === "true" }))}
                 >
                   <option value="">— Non précisé —</option>
                   <option value="false">Non</option>

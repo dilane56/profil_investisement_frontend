@@ -28,6 +28,17 @@ const labelMap: Record<string, string> = {
   FAIBLE: "Faible", MODEREE: "Modérée", ELEVEE: "Élevée",
   VENDRE_IMMEDIATEMENT: "Vendre immédiatement", ATTENDRE_RECUPERATION: "Attendre la récupération",
   INVESTIR_DAVANTAGE: "Investir davantage", INDIFFERENT: "Indifférent",
+  // Tranches revenu
+  MOINS_DE_150000: "Moins de 150 000", ENTRE_150000_ET_500000: "150 000 – 500 000",
+  ENTRE_500000_ET_1000000: "500 000 – 1 000 000", ENTRE_1000000_ET_1500000: "1 000 000 – 1 500 000",
+  PLUS_DE_1500000: "Plus de 1 500 000",
+  // Tranches patrimoine
+  MOINS_DE_1000000: "Moins de 1 000 000", ENTRE_1000000_ET_5000000: "1 000 000 – 5 000 000",
+  ENTRE_5000000_ET_20000000: "5 000 000 – 20 000 000", ENTRE_20000000_ET_50000000: "20 000 000 – 50 000 000",
+  PLUS_DE_50000000: "Plus de 50 000 000",
+  // Part investissable
+  MOINS_DE_10_POURCENT: "Moins de 10%", ENTRE_10_ET_25_POURCENT: "10% – 25%",
+  ENTRE_25_ET_50_POURCENT: "25% – 50%", PLUS_DE_50_POURCENT: "Plus de 50%",
 };
 
 export default function ProfilResultPage() {
@@ -132,27 +143,38 @@ export default function ProfilResultPage() {
         </div>
 
         {/* Situation financière */}
-        {profil.situationFinanciere && Object.values(profil.situationFinanciere).some((v) => v != null) && (
+        {profil.situationFinanciere && (
           <div style={{ marginTop: "1.25rem" }}>
             <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--gray-400)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.75rem" }}>
               Situation financière
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "0.5rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.5rem" }}>
               {[
-                { key: "revenuAnnuelNet",      label: "Revenu annuel net" },
-                { key: "patrimoineTotal",      label: "Patrimoine total" },
-                { key: "chargesAnnuelles",     label: "Charges annuelles" },
-                { key: "capaciteEpargne",      label: "Capacité d'épargne" },
-                { key: "montantAInvestir",     label: "Montant à investir" },
+                { key: "trancheRevenuMensuel",      label: "Revenu mensuel (FCFA)" },
+                { key: "tranchePatrimoine",         label: "Patrimoine (FCFA)" },
+                { key: "partRevenuInvestissable",   label: "Part investissable" },
+              ].map(({ key, label }) => {
+                const val = (profil.situationFinanciere as Record<string, unknown>)[key] as string | undefined;
+                if (!val) return null;
+                return (
+                  <div key={key} style={{ padding: "0.6rem 0.85rem", background: "var(--gray-50)", borderRadius: 8, border: "1px solid var(--gray-100)" }}>
+                    <div style={{ fontSize: "0.72rem", color: "var(--gray-400)", marginBottom: "0.2rem" }}>{label}</div>
+                    <div style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--navy)" }}>{labelMap[val] ?? val}</div>
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginTop: "0.5rem" }}>
+              {[
+                { key: "endettementSignificatif",      label: "Endettement significatif" },
+                { key: "investissementPartImportante", label: "Investissement part importante" },
               ].map(({ key, label }) => {
                 const val = (profil.situationFinanciere as Record<string, unknown>)[key];
                 if (val == null) return null;
                 return (
-                  <div key={key} style={{ padding: "0.6rem 0.85rem", background: "var(--gray-50)", borderRadius: 8 }}>
+                  <div key={key} style={{ padding: "0.6rem 0.85rem", background: "var(--gray-50)", borderRadius: 8, border: "1px solid var(--gray-100)" }}>
                     <div style={{ fontSize: "0.72rem", color: "var(--gray-400)", marginBottom: "0.2rem" }}>{label}</div>
-                    <div style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--navy)" }}>
-                      {Number(val).toLocaleString("fr-CH")} CHF
-                    </div>
+                    <div style={{ fontSize: "0.875rem", fontWeight: 600, color: val ? "#dc2626" : "#16a34a" }}>{val ? "Oui" : "Non"}</div>
                   </div>
                 );
               })}
