@@ -132,6 +132,7 @@ function NewProfilForm() {
   // Step 3 — Risque
   const [tolerance, setTolerance] = useState("");
   const [reaction, setReaction] = useState("");
+  const [consentement, setConsentement] = useState(false);
 
   // Redirect if no clientId
   useEffect(() => {
@@ -156,8 +157,9 @@ function NewProfilForm() {
       if (!horizon)  errs.push("horizon");
     }
     if (step === 3) {
-      if (!tolerance) errs.push("tolerance");
-      if (!reaction)  errs.push("reaction");
+      if (!tolerance)    errs.push("tolerance");
+      if (!reaction)     errs.push("reaction");
+      if (!consentement) errs.push("consentement");
     }
     return errs;
   };
@@ -410,6 +412,33 @@ function NewProfilForm() {
               </div>
               {hasError("reaction") && <FieldError msg="Veuillez sélectionner votre réaction." />}
             </div>
+
+            {/* Consentement */}
+            <div style={{
+              marginTop: "1.75rem",
+              padding: "1rem 1.25rem",
+              borderRadius: 10,
+              border: `1.5px solid ${hasError("consentement") ? "var(--danger)" : consentement ? "var(--navy)" : "var(--gray-200)"}`,
+              background: consentement ? "rgba(15,45,94,0.04)" : "var(--gray-50)",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "flex-start",
+              gap: "0.75rem",
+            }} onClick={() => setConsentement((v) => !v)}>
+              <div style={{
+                width: 20, height: 20, borderRadius: 5, flexShrink: 0, marginTop: 1,
+                border: `2px solid ${consentement ? "var(--navy)" : "var(--gray-400)"}`,
+                background: consentement ? "var(--navy)" : "var(--white)",
+                display: "flex", alignItems: "center", justifyContent: "center",
+              }}>
+                {consentement && <Check size={12} color="white" />}
+              </div>
+              <p style={{ fontSize: "0.85rem", color: "var(--gray-800)", lineHeight: 1.6, userSelect: "none" }}>
+                J'autorise la structure à <strong>collecter, traiter et conserver</strong> mes données personnelles et financières
+                dans le cadre de la détermination de mon profil investisseur, conformément à la politique de confidentialité en vigueur.
+              </p>
+            </div>
+            {hasError("consentement") && <FieldError msg="Vous devez accepter la collecte de vos données pour continuer." />}
           </div>
         )}
 
@@ -426,7 +455,7 @@ function NewProfilForm() {
               <ArrowRight size={16} />
             </button>
           ) : (
-            <button className="btn btn-gold" onClick={handleSubmit} disabled={loading}>
+            <button className="btn btn-gold" onClick={handleSubmit} disabled={loading || !consentement}>
               <Check size={16} />
               {loading ? "Calcul en cours..." : "Obtenir mon profil"}
             </button>
