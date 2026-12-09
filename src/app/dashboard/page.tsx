@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Users, TrendingUp, UserPlus, ChevronRight } from "lucide-react";
+import { Users, TrendingUp, ChevronRight } from "lucide-react";
 import { clientApi, ClientResponse } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import ProfilBadge from "@/components/ProfilBadge";
@@ -25,10 +25,6 @@ export default function DashboardPage() {
           <h1 className="page-title">Tableau de bord</h1>
           <p className="page-subtitle">Bienvenue, {user?.nom}</p>
         </div>
-        <Link href="/clients/new" className="btn btn-gold">
-          <UserPlus size={16} />
-          Nouveau client
-        </Link>
       </div>
 
       <div className="stats-grid">
