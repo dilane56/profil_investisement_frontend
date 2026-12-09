@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, TrendingUp, Trash2, Plus, Calendar } from "lucide-react";
+import { ArrowLeft, TrendingUp, Trash2, Calendar } from "lucide-react";
 import { clientApi, profilApi, ClientResponse, ProfilInvestisseurResponse } from "@/lib/api";
 import ProfilBadge from "@/components/ProfilBadge";
 
@@ -45,10 +45,6 @@ export default function ClientDetailPage() {
             <h1 className="page-title">{client.prenom} {client.nom}</h1>
             <p className="page-subtitle">{client.email}</p>
           </div>
-          <Link href={`/profil/new?clientId=${client.id}`} className="btn btn-gold">
-            <Plus size={16} />
-            Nouveau profilage
-          </Link>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "0.75rem" }}>
@@ -79,10 +75,7 @@ export default function ClientDetailPage() {
         {profils.length === 0 ? (
           <div className="empty-state">
             <TrendingUp size={40} />
-            <p>Aucun profilage effectué</p>
-            <Link href={`/profil/new?clientId=${client.id}`} className="btn btn-primary" style={{ marginTop: "1rem" }}>
-              Démarrer le questionnaire
-            </Link>
+            <p>Aucun profilage effectué pour ce client.</p>
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>

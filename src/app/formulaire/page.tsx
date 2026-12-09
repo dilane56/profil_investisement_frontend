@@ -131,12 +131,13 @@ export default function FormulairePublicPage() {
   // Step 4 — Risque
   const [tolerance, setTolerance] = useState("");
   const [reaction, setReaction] = useState("");
+  const [consentement, setConsentement] = useState(false);
 
   const canNext = () => {
     if (step === 0) return !!(client.nom && client.prenom && client.email && client.dateNaissance);
     if (step === 2) return !!connaissance;
     if (step === 3) return !!objectif && !!horizon;
-    if (step === 4) return !!tolerance && !!reaction;
+    if (step === 4) return !!tolerance && !!reaction && consentement;
     return true;
   };
 
@@ -424,7 +425,7 @@ export default function FormulairePublicPage() {
                   ))}
                 </div>
               </div>
-              <div>
+              <div style={{ marginBottom: "1.75rem" }}>
                 <p style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--navy)", marginBottom: "0.75rem" }}>
                   Si votre portefeuille perd 20% de sa valeur, quelle est votre réaction ? *
                 </p>
@@ -434,6 +435,42 @@ export default function FormulairePublicPage() {
                   ))}
                 </div>
               </div>
+
+              {/* Consentement */}
+              <div
+                style={{
+                  padding: "1rem 1.25rem",
+                  borderRadius: 10,
+                  border: `1.5px solid ${
+                    consentement ? "var(--navy)" : "var(--gray-200)"
+                  }`,
+                  background: consentement ? "rgba(15,45,94,0.04)" : "var(--gray-50)",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: "0.75rem",
+                }}
+                onClick={() => setConsentement((v) => !v)}
+              >
+                <div style={{
+                  width: 20, height: 20, borderRadius: 5, flexShrink: 0, marginTop: 2,
+                  border: `2px solid ${consentement ? "var(--navy)" : "var(--gray-400)"}`,
+                  background: consentement ? "var(--navy)" : "var(--white)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                }}>
+                  {consentement && <Check size={12} color="white" />}
+                </div>
+                <p style={{ fontSize: "0.85rem", color: "var(--gray-800)", lineHeight: 1.6, userSelect: "none" }}>
+                  J'autorise la structure à <strong>collecter, traiter et conserver</strong> mes données personnelles
+                  et financières dans le cadre de la détermination de mon profil investisseur, conformément
+                  à la politique de confidentialité en vigueur. <span style={{ color: "var(--danger)" }}>*</span>
+                </p>
+              </div>
+              {!consentement && (
+                <p style={{ fontSize: "0.78rem", color: "var(--gray-400)", marginTop: "0.4rem" }}>
+                  Vous devez accepter la collecte de vos données pour obtenir votre profil.
+                </p>
+              )}
             </div>
           )}
 

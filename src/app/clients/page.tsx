@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { UserPlus, Search, Trash2, ChevronRight, Users } from "lucide-react";
+import { Search, Trash2, ChevronRight, Users } from "lucide-react";
 import { clientApi, ClientResponse } from "@/lib/api";
 
 export default function ClientsPage() {
@@ -32,10 +32,6 @@ export default function ClientsPage() {
           <h1 className="page-title">Clients</h1>
           <p className="page-subtitle">{clients.length} client(s) enregistré(s)</p>
         </div>
-        <Link href="/clients/new" className="btn btn-gold">
-          <UserPlus size={16} />
-          Nouveau client
-        </Link>
       </div>
 
       <div className="card">
